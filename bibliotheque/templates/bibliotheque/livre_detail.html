@@ -1,0 +1,103 @@
+{% extends 'bibliotheque/base.html' %}
+
+{% block title %}Détails - {{ livre.titre }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2><i class="fas fa-book"></i> Détails du Livre #{{ livre.id }}</h2>
+
+    <table class="table">
+        <tr>
+            <th width="30%">ID:</th>
+            <td><strong>#{{ livre.id }}</strong></td>
+        </tr>
+        <tr>
+            <th>Titre:</th>
+            <td><strong>{{ livre.titre }}</strong></td>
+        </tr>
+        <tr>
+            <th>Auteur:</th>
+            <td>{{ livre.auteur }}</td>
+        </tr>
+        <tr>
+            <th>ISBN:</th>
+            <td>{{ livre.isbn }}</td>
+        </tr>
+        <tr>
+            <th>Date d'ajout:</th>
+            <td>{{ livre.date_ajout|date:"d/m/Y à H:i" }}</td>
+        </tr>
+        <tr>
+            <th>Statut:</th>
+            <td>
+                {% if livre.est_disponible %}
+                    <span class="badge badge-disponible">
+                        <i class="fas fa-check"></i> Disponible
+                    </span>
+                {% else %}
+                    <span class="badge badge-emprunte">
+                        <i class="fas fa-times"></i> Emprunté
+                    </span>
+                {% endif %}
+            </td>
+        </tr>
+    </table>
+
+    <div class="d-flex gap-2 mt-3">
+        <a href="{% url 'modifier_livre' livre.pk %}" class="btn btn-warning">
+            <i class="fas fa-edit"></i> Modifier
+        </a>
+        <a href="{% url 'supprimer_livre' livre.pk %}" class="btn btn-danger">
+            <i class="fas fa-trash"></i> Supprimer
+        </a>
+        <a href="{% url 'liste_livres' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Retour
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <h3><i class="fas fa-history"></i> Historique des Emprunts</h3>
+
+    {% if emprunts %}
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Emprunteur</th>
+                    <th>Date d'emprunt</th>
+                    <th>Date de retour</th>
+                    <th>Statut</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for emprunt in emprunts %}
+                <tr>
+                    <td><strong>#{{ emprunt.id }}</strong></td>
+                    <td>{{ emprunt.emprunteur }}</td>
+                    <td>{{ emprunt.date_emprunt|date:"d/m/Y" }}</td>
+                    <td>
+                        {% if emprunt.date_retour %}
+                            {{ emprunt.date_retour|date:"d/m/Y" }}
+                        {% else %}
+                            <em>Non retourné</em>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if emprunt.est_en_cours %}
+                            <span class="badge bg-warning">En cours</span>
+                        {% else %}
+                            <span class="badge bg-success">Terminé</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-muted">Aucun emprunt pour ce livre</p>
+    {% endif %}
+</div>
+{% endblock %}

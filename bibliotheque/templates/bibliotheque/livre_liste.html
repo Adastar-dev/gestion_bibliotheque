@@ -1,0 +1,108 @@
+{% extends 'bibliotheque/base.html' %}
+
+{% block title %}Liste des Livres{% endblock %}
+
+{% block content %}
+<div class="header-actions">
+    <h1>Liste des Livres</h1>
+    <a href="{% url 'ajouter_livre' %}" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Ajouter un livre
+    </a>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <i class="fas fa-check-circle"></i>
+        <h3>{{ nombre_disponibles }}</h3>
+        <p>Livres Disponibles</p>
+    </div>
+    <div class="stat-card">
+        <i class="fas fa-trophy"></i>
+        <h3>{% if auteur_top %}{{ auteur_top.nombre_livres }}{% else %}0{% endif %}</h3>
+        <p>{% if auteur_top %}{{ auteur_top.auteur }}{% else %}Aucun auteur{% endif %}</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Titre</th>
+                    <th>Auteur</th>
+                    <th>ISBN</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for livre in livres %}
+                <tr>
+                    <td><strong>#{{ livre.id }}</strong></td>
+                    <td><strong>{{ livre.titre }}</strong></td>
+                    <td>{{ livre.auteur }}</td>
+                    <td>{{ livre.isbn }}</td>
+                    <td>
+                        {% if livre.est_disponible %}
+                            <span class="badge badge-disponible">
+                                <i class="fas fa-check"></i> Disponible
+                            </span>
+                        {% else %}
+                            <span class="badge badge-emprunte">
+                                <i class="fas fa-times"></i> Emprunté
+                            </span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'detail_livre' livre.pk %}" class="btn btn-info btn-sm" title="Détails">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <a href="{% url 'modifier_livre' livre.pk %}" class="btn btn-warning btn-sm" title="Modifier">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a href="{% url 'supprimer_livre' livre.pk %}" class="btn btn-danger btn-sm" title="Supprimer">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center">Aucun livre disponible</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if livres.has_other_pages %}
+    <nav>
+        <ul class="pagination">
+            {% if livres.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page=1">Première</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ livres.previous_page_number }}">Précédent</a>
+            </li>
+            {% endif %}
+
+            <li class="page-item active">
+                <span class="page-link">
+                    Page {{ livres.number }} sur {{ livres.paginator.num_pages }}
+                </span>
+            </li>
+
+            {% if livres.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ livres.next_page_number }}">Suivant</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ livres.paginator.num_pages }}">Dernière</a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

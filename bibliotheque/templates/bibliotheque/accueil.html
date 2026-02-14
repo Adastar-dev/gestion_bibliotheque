@@ -1,0 +1,74 @@
+{% extends 'bibliotheque/base.html' %}
+
+{% block title %}Accueil - Bibliothèque{% endblock %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h1 class="display-4 fw-bold">Bienvenue à la Bibliothèque Adastar BookStore ✧</h1>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="stats-card text-center">
+            <i class="fas fa-book fa-3x mb-3"></i>
+            <h3>{{ total_livres }}</h3>
+            <p class="mb-0">Total Livres</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stats-card text-center">
+            <i class="fas fa-check-circle fa-3x mb-3"></i>
+            <h3>{{ nombre_disponibles }}</h3>
+            <p class="mb-0">Livres Disponibles</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stats-card text-center">
+            <i class="fas fa-clock fa-3x mb-3"></i>
+            <h3>{{ emprunts_en_cours }}</h3>
+            <p class="mb-0">Emprunts en cours</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stats-card text-center">
+            <i class="fas fa-trophy fa-3x mb-3"></i>
+            <h3>{% if auteur_top %}{{ auteur_top.nombre_livres }}{% else %}0{% endif %}</h3>
+            <p class="mb-0">Top Auteur</p>
+        </div>
+    </div>
+</div>
+
+{% if auteur_top %}
+<div class="card mb-4">
+    <div class="card-body text-center">
+        <h5 class="card-title">🏆 Auteur avec le plus de livres</h5>
+        <p class="lead mb-0"><strong>{{ auteur_top.auteur }}</strong> avec {{ auteur_top.nombre_livres }} livre(s)</p>
+    </div>
+</div>
+{% endif %}
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-book fa-4x text-primary mb-3"></i>
+                <h3 class="card-title">Gérer les Livres</h3>
+                <a href="{% url 'liste_livres' %}" class="btn btn-primary">
+                    <i class="fas fa-arrow-right"></i> Accéder
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-exchange-alt fa-4x text-success mb-3"></i>
+                <h3 class="card-title">Gérer les Emprunts</h3>
+                <a href="{% url 'liste_emprunts' %}" class="btn btn-success">
+                    <i class="fas fa-arrow-right"></i> Accéder
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

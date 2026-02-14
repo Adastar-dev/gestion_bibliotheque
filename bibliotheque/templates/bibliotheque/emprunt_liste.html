@@ -1,0 +1,101 @@
+{% extends 'bibliotheque/base.html' %}
+
+{% block title %}Liste des Emprunts{% endblock %}
+
+{% block content %}
+<div class="header-actions">
+    <h1>Liste des Emprunts</h1>
+    <a href="{% url 'ajouter_emprunt' %}" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Nouvel emprunt
+    </a>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Livre</th>
+                    <th>Emprunteur</th>
+                    <th>Date d'emprunt</th>
+                    <th>Date de retour</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for emprunt in emprunts %}
+                <tr>
+                    <td><strong>#{{ emprunt.id }}</strong></td>
+                    <td><strong>{{ emprunt.livre.titre }}</strong></td>
+                    <td>{{ emprunt.emprunteur }}</td>
+                    <td>{{ emprunt.date_emprunt|date:"d/m/Y" }}</td>
+                    <td>
+                        {% if emprunt.date_retour %}
+                            {{ emprunt.date_retour|date:"d/m/Y" }}
+                        {% else %}
+                            <em class="text-muted">Non retourné</em>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if emprunt.est_en_cours %}
+                            <span class="badge bg-warning">En cours</span>
+                        {% else %}
+                            <span class="badge bg-success">Terminé</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if emprunt.est_en_cours %}
+                        <a href="{% url 'retourner_livre' emprunt.pk %}" class="btn btn-success btn-sm" title="Marquer comme retourné">
+                            <i class="fas fa-check"></i> Retour
+                        </a>
+                        {% endif %}
+                        <a href="{% url 'modifier_emprunt' emprunt.pk %}" class="btn btn-warning btn-sm" title="Modifier">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a href="{% url 'supprimer_emprunt' emprunt.pk %}" class="btn btn-danger btn-sm" title="Supprimer">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center">Aucun emprunt enregistré</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if emprunts.has_other_pages %}
+    <nav>
+        <ul class="pagination">
+            {% if emprunts.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page=1">Première</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ emprunts.previous_page_number }}">Précédent</a>
+            </li>
+            {% endif %}
+
+            <li class="page-item active">
+                <span class="page-link">
+                    Page {{ emprunts.number }} sur {{ emprunts.paginator.num_pages }}
+                </span>
+            </li>
+
+            {% if emprunts.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ emprunts.next_page_number }}">Suivant</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ emprunts.paginator.num_pages }}">Dernière</a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

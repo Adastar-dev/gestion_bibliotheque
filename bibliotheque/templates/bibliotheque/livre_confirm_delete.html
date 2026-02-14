@@ -1,0 +1,38 @@
+{% extends 'bibliotheque/base.html' %}
+
+{% block title %}Supprimer un Livre{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h3 class="mb-0">Confirmer la suppression</h3>
+            </div>
+            <div class="card-body">
+                <p class="lead">Êtes-vous sûr de vouloir supprimer ce livre ?</p>
+                <div class="alert alert-warning">
+                    <strong>{{ livre.titre }}</strong><br>
+                    Auteur: {{ livre.auteur }}<br>
+                    ISBN: {{ livre.isbn }}
+                </div>
+                <p class="text-danger">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Cette action est irréversible!
+                </p>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash"></i> Oui, supprimer
+                        </button>
+                        <a href="{% url 'liste_livres' %}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Annuler
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

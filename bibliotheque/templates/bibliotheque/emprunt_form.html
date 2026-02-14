@@ -1,0 +1,68 @@
+{% extends 'bibliotheque/base.html' %}
+
+{% block title %}{{ action }} un Emprunt{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0">{{ action }} un Emprunt</h3>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label for="{{ form.livre.id_for_label }}" class="form-label">Livre *</label>
+                        {{ form.livre }}
+                        {% if form.livre.errors %}
+                            <div class="text-danger">{{ form.livre.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.emprunteur.id_for_label }}" class="form-label">Emprunteur *</label>
+                        {{ form.emprunteur }}
+                        {% if form.emprunteur.errors %}
+                            <div class="text-danger">{{ form.emprunteur.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.date_emprunt.id_for_label }}" class="form-label">Date d'emprunt *</label>
+                        {{ form.date_emprunt }}
+                        {% if form.date_emprunt.errors %}
+                            <div class="text-danger">{{ form.date_emprunt.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.date_retour.id_for_label }}" class="form-label">Date de retour</label>
+                        {{ form.date_retour }}
+                        <small class="form-text text-muted">Laisser vide si le livre n'est pas encore retourné</small>
+                        {% if form.date_retour.errors %}
+                            <div class="text-danger">{{ form.date_retour.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Enregistrer
+                        </button>
+                        <a href="{% url 'liste_emprunts' %}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Annuler
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
